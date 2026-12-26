@@ -28,11 +28,17 @@ const save = () => {
 const showMessage = t => $('msg').textContent = t;
 
 // Mileage: distance between fills divided by litres used
+// A top-up after a few km does not mean the earlier petrol was used up
+function believable(km, l) {
+  const perLitre = km / l;
+  if (data.guess) return perLitre >= data.guess * 0.5 && perLitre <= data.guess * 1.6;
+  return km >= 30;
+}
 const pairs = () => data.fills.slice(1).map((f, i) => ({
   km: f.odo - data.fills[i].odo,
   l: data.fills[i].l,
   t: f.t
-}));
+})).filter(x => believable(x.km, x.l));
 const mileageOf = a => {
   const l = a.reduce((s, x) => s + x.l, 0);
   return l ? a.reduce((s, x) => s + x.km, 0) / l : 0
@@ -95,10 +101,10 @@ function show() {
         m = mileageOf(pairs().filter(x => same(new Date(x.t))));
       return '<li><b>' + name + '</b>: ' + sum(t, 'km').toFixed(1) + ' km, ₹' + sum(f, 'money').toFixed(0) + ' spent, mileage ' + (m ? m.toFixed(1) + ' km/L' : '--') + '</li>'
     };
-  $('totals').innerHTML = total('Today', x => x.toDateString() === d.toDateString()) + total('This month', x => x.getMonth() === d.getMonth() && x.getFullYear() === d.getFullYear()) + '<li><b>Overall mileage</b>: ' + (avg() ? avg().toFixed(1) + ' km/L' : 'needs two fills') + '</li>';
+  $('totals').innerHTML = total('Today', x => x.toDateString() === d.toDateString()) + total('This month', x => x.getMonth() === d.getMonth() && x.getFullYear() === d.getFullYear()) + '<li><b>Overall mileage</b>: ' + (avg() ? avg().toFixed(1) + ' km/L' : 'not enough data yet') + '</li>';
   $('fills').innerHTML = data.fills.map((f, i) => {
     const n = data.fills[i + 1];
-    return row(day(f.t) + ': ₹' + f.money + ', ' + f.l.toFixed(2) + ' L at ' + f.odo + ' km' + (n ? ', ' + ((n.odo - f.odo) / f.l).toFixed(1) + ' km/L' : ''), 'fills', i)
+    return row(day(f.t) + ': ₹' + f.money + ', ' + f.l.toFixed(2) + ' L at ' + f.odo + ' km' + (n && believable(n.odo - f.odo, f.l) ? ', ' + ((n.odo - f.odo) / f.l).toFixed(1) + ' km/L' : ''), 'fills', i)
   }).reverse().join('') || '<li>No fills yet.</li>';
   $('trips').innerHTML = data.trips.map((r, i) => row(day(r.t) + ', ' + timeOfDay(r.t) + ' to ' + timeOfDay(r.t + r.sec * 1000) + ': ' + r.km.toFixed(2) + ' km in ' + clock(r.sec) + ', average ' + (r.sec ? (r.km / r.sec * 3600).toFixed(1) : 0) + ' km/h, top ' + Math.round(r.top), 'trips', i)).reverse().join('') || '<li>No rides yet.</li>';
   $('tank').value = data.tank || '';
