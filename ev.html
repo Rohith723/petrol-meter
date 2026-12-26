@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EV battery: Petrol Meter</title><link rel="stylesheet" href="style.css?v=13">
+<title>EV battery: Petrol Meter</title><link rel="stylesheet" href="style.css?v=14">
 </head><body><main>
 <p><a href="./">← Petrol vehicles</a></p>
 <h1>EV battery</h1>
@@ -11,16 +11,20 @@
   <label>Your vehicle<select id="evModel"><option value="">Other / not listed</option></select></label>
   <p id="claim"></p>
   <p><a href="vehicle-mileage-list.pdf">Full vehicle mileage list (PDF)</a></p>
-  <label>Battery % on your dashboard now<input id="now" type="number" inputmode="numeric"></label>
-<label>Your real range on a full charge (km)<input id="full" type="number" inputmode="numeric"></label>
-<button id="save">Save</button>
-<label>Km your dashboard says are left<input id="dash" type="number" inputmode="decimal"></label>
+  <h2>1. Before you ride</h2>
+<label>If your screen shows bars, how many bars when full? (leave empty if it shows %)<input id="bars" type="number" inputmode="numeric" placeholder="Example: 5"></label>
+<label>Battery now: % or number of bars lit<input id="now" type="number" inputmode="numeric"></label>
+<label>Km you usually get on a full charge (example: 90)<input id="full" type="number" inputmode="numeric"></label>
+<button id="save">Save battery details</button>
+<label>Optional: “km left” shown on your EV screen<input id="dash" type="number" inputmode="decimal"></label>
 <p id="compare"></p>
-<h2>Correct the range</h2>
-<label>After a ride: battery % on dashboard<input id="after" type="number" inputmode="numeric"></label>
-<label>Km you rode (meter or GPS)<input id="rode" type="number" inputmode="decimal"></label>
-<button id="learn">Learn from this ride</button>
-<label>Can I reach? Distance to go (km)<input id="trip" type="number" inputmode="decimal"></label>
+<h2>2. After you ride</h2>
+<p><small>This teaches the app your real range. Ride until at least 5% of battery is used.</small></p>
+<label>Battery after the ride: % or bars lit<input id="after" type="number" inputmode="numeric"></label>
+<label>Total km ridden since you tapped Save<input id="rode" type="number" inputmode="decimal"></label>
+<button id="learn">Update my real range</button>
+<h2>3. Can I reach?</h2>
+<label>Distance to your destination (km)<input id="trip" type="number" inputmode="decimal"></label>
 <p id="reach"></p>
 <p><small>Estimates only. An EV can cut off early on hills, with two riders, in cold, or with a weak battery. Stop safely if power drops, and get sudden cut-offs checked by a service centre. Keep the screen on and do not use the phone while riding.</small></p>
 </main>
@@ -32,6 +36,14 @@ const save = () => { try { localStorage.setItem('ev', JSON.stringify(ev)); } cat
 const percent = () => Math.max(0, ev.pct - (ridden / ev.full) * 100);
 // Keep 20% as a safety reserve
 const usable = () => Math.max(0, ((percent() - 20) / 100) * ev.full);
+
+// Turn bars into a percentage
+function battery(id) {
+  const value = parseFloat($(id).value), bars = parseFloat($('bars').value);
+  return bars > 0 ? (value / bars) * 100 : value;
+}
+$('bars').value = ev.bars || '';
+$('bars').onchange = () => { ev.bars = parseFloat($('bars').value) || 0; save(); };
 
 function buzz() {
   if (navigator.vibrate) navigator.vibrate([500, 200, 500]);
@@ -67,14 +79,14 @@ function km(a, b) {
 document.addEventListener('click', () => { audio = audio || new AudioContext(); audio.resume(); });
 
 $('save').onclick = () => {
-  const p = parseFloat($('now').value), full = parseFloat($('full').value) || ev.full;
+  const p = battery('now'), full = parseFloat($('full').value) || ev.full;
   if (!(p >= 0 && p <= 100) || !(full > 0)) { $('msg').textContent = 'Enter battery 0 to 100 and your range.'; return; }
-  ev = { pct: p, from: p, full, rides: ev.rides || 0, model: ev.model }; ridden = 0; warned = 100; save(); show();
+  ev = { pct: p, from: p, full, rides: ev.rides || 0, model: ev.model, bars: ev.bars }; ridden = 0; warned = 100; save(); show();
 };
 $('trip').oninput = show;
 $('dash').oninput = show;
 $('learn').onclick = () => {
-  const after = parseFloat($('after').value), rode = parseFloat($('rode').value);
+  const after = battery('after'), rode = parseFloat($('rode').value);
   const used = ev.from - after;
   if (!(used >= 5 && rode > 0 && after >= 0)) {
     $('msg').textContent = 'Save your battery % before the ride, then ride until at least 5% is used.';
