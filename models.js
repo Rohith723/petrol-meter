@@ -2,6 +2,7 @@
 // Figures vary by variant and year, so riders should confirm with their manual.
 // group, name, fuel, company claim, typical real figure, starting guess, tank litres
 const vehicles = [
+  ["Two-wheeler", "TVS Scooty Zest 110", "Petrol", "45–48 km/L", "42–45 km/L", 42, 4.9],
   ["Two-wheeler", "Hero Splendor Plus / XTEC", "Petrol", "70–83.2 km/L", "60–72 km/L", 60.0, 9.8],
   ["Two-wheeler", "Hero HF Deluxe / HF 100", "Petrol", "70–72 km/L", "60–65 km/L", 60.0, 0],
   ["Two-wheeler", "Hero Passion Plus", "Petrol", "70–71 km/L", "58–64 km/L", 58.0, 0],
