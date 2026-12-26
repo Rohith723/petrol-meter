@@ -119,3 +119,18 @@ li button {
 }
 
 #ride { background: #c22; color: #fff; }
+
+/* colours: deep blue page, orange for actions */
+body { background: #0f1c2e; color: #eef2f7; }
+h1 { color: #ff8a3d; }
+h2 { color: #ffb27d; border-bottom-color: #2c4463; }
+.dash { background: #182a44; border-radius: 16px; }
+input { background: #fff; color: #111; border-color: #fff; border-radius: 8px; }
+button { background: #ff8a3d; color: #1a0e05; border-radius: 8px; }
+#ride { background: #ff8a3d; color: #1a0e05; }
+li { border-bottom-color: #2c4463; }
+li button { background: none; color: #ff9d9d; border-color: #ff9d9d; }
+#low { color: #ff9d9d; }
+
+/* keep hidden items hidden */
+[hidden] { display: none !important; }
