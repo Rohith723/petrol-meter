@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 
 <body>
@@ -51,7 +51,6 @@
     <button id="alarmOn">Turn on low petrol alarm (plays a test)</button>
   <small id="alarmStatus"></small>
   <p id="low" role="alert"></p>
-  <button id="allowAlerts">Turn on low petrol alerts</button>
     <div class="grid"><label>Correct petrol in tank (L)<input id="fix" type="number" inputmode="decimal"></label><label>Your bike mileage, if known (km/L)<input id="guess" type="number" inputmode="decimal"></label><label>Tank capacity (L)<input id="tank" type="number" inputmode="decimal"></label></div>
     <h2>Check fuel from a photo</h2>
   <label>Take a clear, straight photo of the fuel gauge<input id="gaugePhoto" type="file" accept="image/*"></label>
@@ -91,20 +90,14 @@
 <div id="installBar" hidden><b>Install Petrol Meter</b><br>Open it from your home screen like an app.
     <div class="grid"><button id="installYes">Install</button><button id="installNo">Not now</button></div></div>
 <div id="alarmBox" role="alert" hidden>⚠️ Petrol is low. Fill soon.<button id="alarmStop">OK</button></div>
+<p><a href="about.html">About</a> · <a href="privacy.html">Privacy policy</a></p>
 </main>
-  <div id="bar" hidden>
-    <span id="barText"></span>
-    <button id="barButton"></button>
-    <button id="barClose" aria-label="Close">✕</button>
-  </div>
-  <script src="script.js?v=8"></script>
-  <script src="extras.js?v=8"></script>
-  <script src="gauge.js?v=8"></script>
-  <script src="share.js?v=8"></script>
+  <script src="script.js?v=9"></script>
+  <script src="extras.js?v=9"></script>
+  <script src="gauge.js?v=9"></script>
+  <script src="share.js?v=9"></script>
   <script src="guide.js"></script>
   <script src="alarm.js"></script>
-  <script src="alert.js"></script>
-  <script src="install.js"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 
