@@ -18,6 +18,9 @@ Mileage and fuel log for bikes, scooters, cars and other petrol vehicles. Runs i
 
 It cannot read the battery or prevent sudden shutdowns.
 
+## Vehicle selection
+Pick a listed model to compare the company’s claimed mileage or range with your own. Claimed figures vary by variant and year.
+
 ## Why I built it
 My analog fuel gauge does not tell me how many litres are left, so I wanted an easy way to estimate petrol and mileage.
 
