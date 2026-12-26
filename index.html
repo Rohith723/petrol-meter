@@ -4,14 +4,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Petrol mileage meter</title>
+  <title>Petrol Meter: mileage and fuel log for scooters</title>
+  <meta name="description" content="Track petrol fills, mileage, speed and rides for your scooter or bike.">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
   <main>
-    <h1>Petrol mileage meter</h1>
+    <h1>Petrol Meter</h1>
+  <p>Know your mileage, fuel and rides.</p>
   <p>🏍️ Enter your tank capacity, save each petrol fill, then tap Start ride.</p>
     <section class="dash">
       <div class="big" id="speed">0</div>
@@ -67,9 +72,10 @@
     <h2>Ride history</h2>
     <ul id="trips"></ul>
   </main>
-  <script src="script.js?v=4"></script>
-  <script src="extras.js?v=3"></script>
-  <script src="gauge.js?v=3"></script>
+  <script src="script.js?v=6"></script>
+  <script src="extras.js?v=6"></script>
+  <script src="gauge.js?v=6"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 
 </html>
