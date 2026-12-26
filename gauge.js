@@ -88,9 +88,33 @@ photo.onclick = event => {
 
 $('gaugeAgain').onclick = restart;
 
+// Compare with the last photo to find petrol used and mileage
 $('useGauge').onclick = () => {
+  const odo = readNumber('gaugeOdo');
+  const readings = data.readings || [];
+  const last = readings[readings.length - 1];
+
+  if (!(odo > 0) || (last && odo < last.odo)) {
+    $('gaugeText').textContent = 'Enter the meter reading. It cannot be lower than the last one.';
+    return;
+  }
+
+  let message = `Saved. About ${gaugeLitres.toFixed(1)} L in the tank.`;
+  if (last) {
+    const added = data.fills
+      .filter(fill => fill.t > last.t)
+      .reduce((total, fill) => total + fill.l, 0);
+    const used = last.left + added - gaugeLitres;
+    const km = odo - last.odo;
+    message += used > 0.3 && km > 20
+      ? ` Since the last photo: ${km.toFixed(0)} km, about ${used.toFixed(1)} L used, about ${(km / used).toFixed(0)} km/L.`
+      : ' Ride a bit more for a mileage estimate.';
+  }
+
+  data.readings = readings.concat({ t: Date.now(), odo, left: gaugeLitres });
   data.left = gaugeLitres;
   save();
   show();
-  $('gaugeText').textContent = 'Saved as petrol in tank.';
+  $('gaugeText').textContent = message;
+  $('useGauge').hidden = true;
 };
