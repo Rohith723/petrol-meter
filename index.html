@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Petrol mileage meter</title>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -36,7 +36,7 @@
     <h2>Check fuel from a photo</h2>
   <label>Take a clear, straight photo of the fuel gauge<input id="gaugePhoto" type="file" accept="image/*"></label>
   <p id="gaugeText" role="status"></p>
-  <canvas id="gaugeCanvas" hidden></canvas>
+  <div id="gaugeBox" hidden><img id="gaugeImg" alt="Your fuel gauge photo"></div>
   <button id="useGauge" hidden>Use this value</button>
   <button id="gaugeAgain" hidden>Start again</button>
 
@@ -68,7 +68,7 @@
   </main>
   <script src="script.js"></script>
   <script src="extras.js"></script>
-  <script src="gauge.js"></script>
+  <script src="gauge.js?v=2"></script>
 </body>
 
 </html>
