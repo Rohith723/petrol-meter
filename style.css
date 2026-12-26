@@ -136,4 +136,14 @@ li button { background: none; color: #ff9d9d; border-color: #ff9d9d; }
 [hidden] { display: none !important; }
 
 /* fuel gauge photo */
-#gaugeCanvas { width: 100%; border-radius: 8px; touch-action: manipulation; }
+#gaugeBox { position: relative; }
+#gaugeImg { display: block; width: 100%; border-radius: 8px; touch-action: manipulation; }
+.dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #00e5ff;
+  pointer-events: none;
+}
