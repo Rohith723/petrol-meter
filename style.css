@@ -1,150 +1,82 @@
-:root {
-  --bg: #e9eef0;
-  --card: #fff;
-  --ink: #12262e;
-  --mute: #546a73;
-  --line: #c5d2d7;
-  --acc: #0b7a5c;
-  --on: #fff;
-  color-scheme: light;
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px)
-}
+/* Petrol meter: black dashboard on top, plain notebook below */
 
-@media(prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1b21;
-    --card: #182830;
-    --ink: #e8f1f3;
-    --mute: #9db1b9;
-    --line: #304650;
-    --acc: #3fd0a2;
-    --on: #06231a;
-    color-scheme: dark
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0f1b21;
-  --card: #182830;
-  --ink: #e8f1f3;
-  --mute: #9db1b9;
-  --line: #304650;
-  --acc: #3fd0a2;
-  --on: #06231a;
-  color-scheme: dark
-}
-
-* {
-  box-sizing: border-box
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px Barlow, system-ui, sans-serif
+  background: #f4f4f2;
+  color: #1b1b1b;
+  font: 16px Verdana, sans-serif;
 }
 
-main {
-  max-width: 460px;
-  margin: auto;
-  padding: 16px
-}
+main { max-width: 440px; margin: auto; padding: 12px; }
 
-h1,
+h1 { font-size: 20px; margin: 4px 0 12px; }
+
 h2 {
-  font-family: 'Barlow Condensed', sans-serif;
-  margin: 8px 0 12px
+  font-size: 16px;
+  margin: 26px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #1b1b1b;
 }
 
+/* dashboard */
 .dash {
-  background: var(--card);
-  border: 3px solid var(--ink);
-  border-radius: 24px 24px 8px 8px;
+  background: #111;
+  color: #fff;
   padding: 16px;
-  text-align: center
+  border-radius: 6px;
+  text-align: center;
 }
 
 .big {
-  font: 700 64px/1 'Barlow Condensed', sans-serif;
-  color: var(--acc)
+  font: bold 72px/1 "Courier New", monospace;
+  color: #ffb000;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px
-}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-.stat {
-  border-top: 1px solid var(--line);
-  padding-top: 8px;
-  margin-top: 8px
-}
+.stat { padding: 8px 0; }
+.stat span { display: block; font-size: 12px; opacity: 0.7; }
+.stat b { font-size: 19px; }
 
-.stat b {
-  display: block;
-  font-size: 22px
-}
-
-small,
-.stat span {
-  color: var(--mute)
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  color: var(--mute)
-}
+/* forms */
+label { display: block; margin-top: 8px; font-size: 13px; }
 
 input {
   width: 100%;
   margin-top: 4px;
-  padding: 10px;
-  font: 600 18px Barlow, sans-serif;
-  color: var(--ink);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px
+  padding: 9px;
+  font-size: 17px;
+  border: 1px solid #888;
+  border-radius: 3px;
 }
 
 button {
   width: 100%;
-  margin-top: 12px;
+  margin-top: 10px;
   padding: 13px;
-  font: 600 17px Barlow, sans-serif;
+  font: bold 16px Verdana, sans-serif;
+  background: #1b1b1b;
+  color: #fff;
   border: 0;
-  border-radius: 8px;
-  background: var(--acc);
-  color: var(--on)
+  border-radius: 3px;
 }
 
-button.alt {
-  background: none;
-  color: var(--mute);
-  border: 1px solid var(--line)
-}
+#ride { background: #ffb000; color: #111; }
+
+/* logs */
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 9px 0; border-bottom: 1px dashed #999; font-size: 14px; }
 
 li button {
   width: auto;
   margin: 0 0 0 6px;
-  padding: 4px 10px;
-  font-size: 13px
+  padding: 3px 8px;
+  font-size: 12px;
+  background: none;
+  color: #a11;
+  border: 1px solid #a11;
 }
 
-#low {
-  font-weight: 600
-}
-
-li {
-  padding: 6px 0;
-  border-bottom: 1px solid var(--line)
-}
-
-ul {
-  list-style: none;
-  padding: 0
-}
+#low { color: #a11; font-weight: bold; }
