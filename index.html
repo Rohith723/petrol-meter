@@ -44,8 +44,10 @@
     <p id="msg" role="status"></p>
     <label id="manualBox" hidden>GPS found no distance. Type the km you rode<input id="manual" type="number" inputmode="decimal"></label>
     <button id="addkm" hidden>Add distance</button>
-    <label>Your vehicle<select id="model"><option value="">Other / not listed</option></select></label>
+    <label>Vehicle type<select id="vehicleType"><option value="">Choose type</option></select></label>
+  <label>Your vehicle<select id="model"><option value="">Other / not listed</option></select></label>
   <p id="claim"></p>
+  <p><a href="vehicle-mileage-list.pdf">Full vehicle mileage list (PDF)</a></p>
   <h2>Petrol left (estimate)</h2>
     <div class="grid">
       <div class="stat"><span>In tank</span><b id="left">--</b></div>
@@ -101,7 +103,7 @@
   <script src="share.js?v=9"></script>
   <script src="guide.js"></script>
   <script src="alarm.js"></script>
-  <script src="models.js?v=2"></script>
+  <script src="models.js?v=3"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 
