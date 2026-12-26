@@ -1,9 +1,9 @@
 // Shortcuts to read the page
 const $ = id => document.getElementById(id),
-  v = id => parseFloat($(id).value);
+  readNumber = id => parseFloat($(id).value);
 
 // Saved data
-let S = {
+let data = {
     tank: 4.5,
     left: 0,
     fills: [],
@@ -16,27 +16,27 @@ let S = {
   now = 0,
   lock = null;
 try {
-  S = Object.assign(S, JSON.parse(localStorage.getItem('meter')) || {});
+  data = Object.assign(data, JSON.parse(localStorage.getItem('meter')) || {});
   old = JSON.parse(localStorage.getItem('rides')) || []
 } catch (e) {}
 const save = () => {
   try {
-    localStorage.setItem('meter', JSON.stringify(S))
+    localStorage.setItem('meter', JSON.stringify(data))
   } catch (e) {}
 };
-const say = t => $('msg').textContent = t;
+const showMessage = t => $('msg').textContent = t;
 
 // Mileage: distance between fills divided by litres used
-const pairs = () => S.fills.slice(1).map((f, i) => ({
-  km: f.odo - S.fills[i].odo,
-  l: S.fills[i].l,
+const pairs = () => data.fills.slice(1).map((f, i) => ({
+  km: f.odo - data.fills[i].odo,
+  l: data.fills[i].l,
   t: f.t
 }));
-const mil = a => {
+const mileageOf = a => {
   const l = a.reduce((s, x) => s + x.l, 0);
   return l ? a.reduce((s, x) => s + x.km, 0) / l : 0
 };
-const avg = () => mil(pairs().concat(old.map(r => ({
+const avg = () => mileageOf(pairs().concat(old.map(r => ({
   km: r.d,
   l: r.l
 }))));
@@ -50,24 +50,25 @@ const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStar
 
 // Update the live ride screen
 function live() {
-  const r = S.live || {
+  const r = data.live || {
     km: 0,
     top: 0
   };
-  const s = S.live ? (Date.now() - r.t) / 1000 : 0;
+  const s = data.live ? (Date.now() - r.t) / 1000 : 0;
   $('speed').textContent = Math.round(now);
+  document.body.style.setProperty('--speed', Math.min(now, 120));
   $('dist').textContent = r.km.toFixed(2) + ' km';
   $('time').textContent = clock(s);
   $('aspd').textContent = r.km > 0 && s > 0 ? (r.km / s * 3600).toFixed(1) + ' km/h' : '--';
   $('top').textContent = Math.round(r.top) + ' km/h';
-  $('ride').textContent = S.live ? 'Stop ride' : 'Start ride';
+  $('ride').textContent = data.live ? 'Stop ride' : 'Start ride';
   petrol(r.km)
 }
 
 function petrol(km) {
   const a = avg(),
     m = a || 45,
-    left = Math.max(0, S.left - km / m);
+    left = Math.max(0, data.left - km / m);
   $('left').textContent = left.toFixed(2) + ' L';
   $('range').textContent = Math.round(left * m) + ' km' + (a ? '' : ' (assumes 45 km/L)');
   $('low').textContent = left < 0.8 ? '⚠️ Low petrol. Fill soon.' : ''
@@ -82,18 +83,18 @@ function row(t, list, i) {
 function show() {
   const d = new Date(),
     total = (name, same) => {
-      const t = S.trips.filter(x => same(new Date(x.t))),
-        f = S.fills.filter(x => same(new Date(x.t))),
-        m = mil(pairs().filter(x => same(new Date(x.t))));
+      const t = data.trips.filter(x => same(new Date(x.t))),
+        f = data.fills.filter(x => same(new Date(x.t))),
+        m = mileageOf(pairs().filter(x => same(new Date(x.t))));
       return '<li><b>' + name + '</b>: ' + sum(t, 'km').toFixed(1) + ' km, ₹' + sum(f, 'money').toFixed(0) + ' spent, mileage ' + (m ? m.toFixed(1) + ' km/L' : '--') + '</li>'
     };
   $('totals').innerHTML = total('Today', x => x.toDateString() === d.toDateString()) + total('This month', x => x.getMonth() === d.getMonth() && x.getFullYear() === d.getFullYear()) + '<li><b>Overall mileage</b>: ' + (avg() ? avg().toFixed(1) + ' km/L' : 'needs two fills') + '</li>';
-  $('fills').innerHTML = S.fills.map((f, i) => {
-    const n = S.fills[i + 1];
+  $('fills').innerHTML = data.fills.map((f, i) => {
+    const n = data.fills[i + 1];
     return row(day(f.t) + ': ₹' + f.money + ', ' + f.l.toFixed(2) + ' L at ' + f.odo + ' km' + (n ? ', ' + ((n.odo - f.odo) / f.l).toFixed(1) + ' km/L' : ''), 'fills', i)
   }).reverse().join('') || '<li>No fills yet.</li>';
-  $('trips').innerHTML = S.trips.map((r, i) => row(day(r.t) + ': ' + r.km.toFixed(2) + ' km in ' + clock(r.sec) + ', average ' + (r.sec ? (r.km / r.sec * 3600).toFixed(1) : 0) + ' km/h, top ' + Math.round(r.top), 'trips', i)).reverse().join('') || '<li>No rides yet.</li>';
-  $('tank').value = S.tank;
+  $('trips').innerHTML = data.trips.map((r, i) => row(day(r.t) + ': ' + r.km.toFixed(2) + ' km in ' + clock(r.sec) + ', average ' + (r.sec ? (r.km / r.sec * 3600).toFixed(1) : 0) + ' km/h, top ' + Math.round(r.top), 'trips', i)).reverse().join('') || '<li>No rides yet.</li>';
+  $('tank').value = data.tank;
   live()
 }
 
@@ -108,17 +109,17 @@ function dist(a, b) {
 
 function gps() {
   if (!navigator.geolocation) {
-    say('GPS is not available. The timer still works.');
+    showMessage('GPS is not available. The timer still works.');
     return
   }
   watch = navigator.geolocation.watchPosition(p => {
       const c = p.coords;
-      if (!S.live) return;
+      if (!data.live) return;
       if (c.accuracy > 30) {
-        say('Weak GPS: accurate only to ' + Math.round(c.accuracy) + ' m. Go into open sky and turn on precise location.');
+        showMessage('Weak GPS: accurate only to ' + Math.round(c.accuracy) + ' m. Go into open sky and turn on precise location.');
         return
       }
-      say('GPS working. Accuracy ' + Math.round(c.accuracy) + ' m.');
+      showMessage('GPS working. Accuracy ' + Math.round(c.accuracy) + ' m.');
       const pt = {
         c,
         t: p.timestamp
@@ -137,15 +138,15 @@ function gps() {
         return
       }
       now = sp;
-      S.live.km += km;
-      S.live.top = Math.max(S.live.top, sp);
+      data.live.km += km;
+      data.live.top = Math.max(data.live.top, sp);
       last = pt;
-      say('GPS working.');
+      showMessage('GPS working.');
       save()
     },
     e => {
       now = 0;
-      say(e.code === 1 ? 'Location permission is blocked. Allow it for this site in Chrome settings.' : location.protocol !== 'https:' ? 'GPS needs an https web link, not a downloaded file.' : 'No GPS signal yet (error ' + e.code + '). Check that phone location is on.')
+      showMessage(e.code === 1 ? 'Location permission is blocked. Allow it for this site in Chrome settings.' : location.protocol !== 'https:' ? 'GPS needs an https web link, not a downloaded file.' : 'No GPS signal yet (error ' + e.code + '). Check that phone location is on.')
     }, {
       enableHighAccuracy: true
     })
@@ -158,94 +159,94 @@ async function awake() {
 
 // Start and stop a ride
 $('ride').onclick = () => {
-  if (!S.live) {
-    S.live = {
+  if (!data.live) {
+    data.live = {
       t: Date.now(),
       km: 0,
       top: 0
     };
     last = null;
-    say('Looking for GPS…');
+    showMessage('Looking for GPS…');
     gps();
     awake()
   } else {
-    const r = S.live,
+    const r = data.live,
       trip = {
         t: r.t,
         sec: (Date.now() - r.t) / 1000,
         km: r.km,
         top: r.top
       };
-    S.trips.push(trip);
-    S.left = Math.max(0, S.left - r.km / (avg() || 45));
-    S.live = null;
+    data.trips.push(trip);
+    data.left = Math.max(0, data.left - r.km / (avg() || 45));
+    data.live = null;
     now = 0;
     if (watch !== null) navigator.geolocation.clearWatch(watch);
     watch = null;
     if (lock) lock.release();
     $('manualBox').hidden = $('addkm').hidden = r.km > 0;
-    say('Ride saved.')
+    showMessage('Ride saved.')
   }
   save();
   show()
 };
 $('addkm').onclick = () => {
-  const k = v('manual'),
-    r = S.trips[S.trips.length - 1];
+  const k = readNumber('manual'),
+    r = data.trips[data.trips.length - 1];
   if (!(k > 0) || !r) {
-    say('Enter the km first.');
+    showMessage('Enter the km first.');
     return
   }
   r.km = k;
-  S.left = Math.max(0, S.left - k / (avg() || 45));
+  data.left = Math.max(0, data.left - k / (avg() || 45));
   $('manual').value = '';
   $('manualBox').hidden = $('addkm').hidden = true;
   save();
   show();
-  say('Distance added.')
+  showMessage('Distance added.')
 };
 
 // Save a petrol fill
 $('fill').onclick = () => {
-  const money = v('money'),
-    l = money / v('price'),
-    odo = v('odo'),
-    p = S.fills[S.fills.length - 1];
+  const money = readNumber('money'),
+    l = money / readNumber('price'),
+    odo = readNumber('odo'),
+    p = data.fills[data.fills.length - 1];
   if (!(l > 0) || !(odo >= 0)) {
-    say('Enter money, price and meter reading.')
+    showMessage('Enter money, price and meter reading.')
   } else if (p && odo <= p.odo) {
-    say('Meter reading must be higher than the last fill.')
-  } else if (S.left + l > S.tank) {
-    say('That is more than the tank can hold. Correct the petrol in tank first.')
+    showMessage('Meter reading must be higher than the last fill.')
+  } else if (data.left + l > data.tank) {
+    showMessage('That is more than the tank can hold. Correct the petrol in tank first.')
   } else {
-    S.fills.push({
+    data.fills.push({
       t: Date.now(),
       money,
       l,
       odo
     });
-    S.left += l;
+    data.left += l;
     $('odo').value = '';
     save();
     show();
-    say('Fill saved.')
+    showMessage('Fill saved.')
   }
   $('msg').scrollIntoView({
     block: 'center'
   })
 };
 $('fix').onchange = () => {
-  const x = v('fix');
-  if (x >= 0 && x <= S.tank) {
-    S.left = x;
+  const x = readNumber('fix');
+  if (x >= 0 && x <= data.tank) {
+    data.left = x;
     save();
     show()
   }
   $('fix').value = ''
 };
 $('tank').onchange = () => {
-  if (v('tank') > 0) {
-    S.tank = v('tank');
+  if (readNumber('tank') > 0) {
+    data.tank = readNumber('tank');
     save();
     show()
   }
@@ -257,15 +258,15 @@ document.onclick = e => {
     b.textContent = 'Tap again to delete';
     return
   }
-  S[b.dataset.l].splice(+b.dataset.i, 1);
+  data[b.dataset.l].splice(+b.dataset.i, 1);
   save();
   show()
 };
-if (S.live) {
+if (data.live) {
   gps();
   awake()
 }
 setInterval(() => {
-  if (S.live) live()
+  if (data.live) live()
 }, 1000);
 show();
