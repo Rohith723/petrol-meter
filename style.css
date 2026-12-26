@@ -156,3 +156,8 @@ h2 { border-bottom-color: #1f4d3a; }
 .dash { background: #1f4d3a; }
 button { background: #1f4d3a; color: #fff; }
 #ride { background: #c8382d; color: #fff; }
+
+#guide { background: #fff; border: 2px solid #1f4d3a; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+#guide li { border: 0; padding: 2px 0; }
+#guide ol { padding-left: 20px; }
+a { color: #1f4d3a; }
