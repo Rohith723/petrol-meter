@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 
 <body>
@@ -44,7 +44,9 @@
     <p id="msg" role="status"></p>
     <label id="manualBox" hidden>GPS found no distance. Type the km you rode<input id="manual" type="number" inputmode="decimal"></label>
     <button id="addkm" hidden>Add distance</button>
-    <h2>Petrol left (estimate)</h2>
+    <label>Your vehicle<select id="model"><option value="">Other / not listed</option></select></label>
+  <p id="claim"></p>
+  <h2>Petrol left (estimate)</h2>
     <div class="grid">
       <div class="stat"><span>In tank</span><b id="left">--</b></div>
       <div class="stat"><span>Can go about</span><b id="range">--</b></div>
@@ -99,6 +101,7 @@
   <script src="share.js?v=9"></script>
   <script src="guide.js"></script>
   <script src="alarm.js"></script>
+  <script src="models.js?v=2"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 
