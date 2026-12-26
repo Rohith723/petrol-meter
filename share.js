@@ -1,20 +1,4 @@
-// First-time guide, share button and feedback link.
-
-// Show the guide until the rider closes it
-try {
-  if (!localStorage.getItem('guideSeen')) $('guide').hidden = false;
-} catch (error) {
-  $('guide').hidden = false;
-}
-
-$('closeGuide').onclick = () => {
-  $('guide').hidden = true;
-  try {
-    localStorage.setItem('guideSeen', 'yes');
-  } catch (error) {
-    // Storage is blocked, so the guide will show again next time
-  }
-};
+// Share button and feedback link.
 
 // Use the phone's share menu, or WhatsApp if there is none
 $('share').onclick = async () => {
