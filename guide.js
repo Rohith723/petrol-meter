@@ -2,11 +2,11 @@
 
 const steps = [
   ['⛽', 'Welcome', 'Track your petrol, mileage and rides. It takes a minute to set up.'],
-  ['🛢️', 'Tank size', 'Scroll to "Petrol left" and type your tank capacity in litres.'],
-  ['🧾', 'Save each fill', 'In "Add petrol fill", enter money, price and meter reading, then tap Save fill.'],
+  ['🛢️', 'Tank size', 'On Home, under "Petrol left", type your tank capacity in litres.'],
+  ['🧾', 'Save each fill', 'Open the Fuel tab and enter money, price and meter reading, then tap Save fill.'],
   ['📷', 'Check the gauge', 'Turn the ignition on, photograph the fuel gauge and tap the four points shown.'],
   ['🛣️', 'Start your ride', 'Tap Start ride before you set off and keep the screen on. Do not use the phone while moving.'],
-  ['💾', 'Keep your data safe', 'Tap Download backup now and then. Your data stays only on this phone.'],
+  ['💾', 'Keep your data safe', 'Open More and tap Download backup now and then. Your data stays only on this phone.'],
 ];
 let step = 0;
 
