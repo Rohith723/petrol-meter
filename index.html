@@ -1,101 +1,53 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Petrol mileage meter</title>
-<meta name="claude:search" content="A petrol mileage calculator. Enter money spent, price per litre, odometer readings and ride time to see km per litre, average speed, cost per km and full-tank range. Saved rides give an overall average.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#e9eef0;--card:#fff;--ink:#12262e;--mute:#546a73;--line:#c5d2d7;--acc:#0b7a5c;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b21;--card:#182830;--ink:#e8f1f3;--mute:#9db1b9;--line:#304650;--acc:#3fd0a2;--on:#06231a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1b21;--card:#182830;--ink:#e8f1f3;--mute:#9db1b9;--line:#304650;--acc:#3fd0a2;--on:#06231a;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px Barlow,system-ui,sans-serif}
-main{max-width:460px;margin:auto;padding:16px}h1,h2{font-family:'Barlow Condensed',sans-serif;margin:8px 0 12px}
-.dash{background:var(--card);border:3px solid var(--ink);border-radius:24px 24px 8px 8px;padding:16px;text-align:center}
-.big{font:700 64px/1 'Barlow Condensed',sans-serif;color:var(--acc)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.stat b{display:block;font-size:22px}
-small,.stat span{color:var(--mute)}label{display:block;font-size:14px;color:var(--mute)}
-input{width:100%;margin-top:4px;padding:10px;font:600 18px Barlow,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
-button{width:100%;margin-top:12px;padding:13px;font:600 17px Barlow,sans-serif;border:0;border-radius:8px;background:var(--acc);color:var(--on)}
-button.alt{background:none;color:var(--mute);border:1px solid var(--line)}
-li button{width:auto;margin:0 0 0 6px;padding:4px 10px;font-size:13px}#low{font-weight:600}li{padding:6px 0;border-bottom:1px solid var(--line)}ul{list-style:none;padding:0}
-</style></head><body><main>
-<h1>Petrol mileage meter</h1>
-<section class="dash">
-<div class="big" id="speed">0</div><div>km/h now</div>
-<div class="grid">
-<div class="stat"><span>Distance</span><b id="dist">0.00 km</b></div>
-<div class="stat"><span>Riding time</span><b id="time">0:00</b></div>
-<div class="stat"><span>Average speed</span><b id="aspd">--</b></div>
-<div class="stat"><span>Top speed</span><b id="top">0 km/h</b></div>
-</div><button id="ride">Start ride</button></section>
-<p id="msg" role="status"></p>
-<label id="manualBox" hidden>GPS found no distance. Type the km you rode<input id="manual" type="number" inputmode="decimal"></label>
-<button id="addkm" hidden>Add distance</button>
-<h2>Petrol left (estimate)</h2>
-<div class="grid"><div class="stat"><span>In tank</span><b id="left">--</b></div><div class="stat"><span>Can go about</span><b id="range">--</b></div></div>
-<p id="low" role="alert"></p>
-<div class="grid"><label>Correct petrol in tank (L)<input id="fix" type="number" inputmode="decimal"></label><label>Tank capacity (L)<input id="tank" type="number" inputmode="decimal"></label></div>
-<h2>Add petrol fill</h2>
-<div class="grid">
-<label>Money (₹)<input id="money" type="number" inputmode="decimal" value="150"></label>
-<label>Price per litre (₹)<input id="price" type="number" inputmode="decimal" value="116"></label>
-</div>
-<label>Meter reading now (km)<input id="odo" type="number" inputmode="decimal"></label>
-<button id="fill">Save fill</button>
-<p><small>For correct mileage, fill when the bike reaches reserve each time.</small></p>
-<h2>Totals</h2><ul id="totals"></ul>
-<h2>Fuel log</h2><ul id="fills"></ul>
-<h2>Ride history</h2><ul id="trips"></ul>
-</main><script>
-const $=id=>document.getElementById(id),v=id=>parseFloat($(id).value);
-let S={tank:4.5,left:0,fills:[],trips:[],live:null},old=[],watch=null,last=null,now=0,lock=null;
-try{S=Object.assign(S,JSON.parse(localStorage.getItem('meter'))||{});old=JSON.parse(localStorage.getItem('rides'))||[]}catch(e){}
-const save=()=>{try{localStorage.setItem('meter',JSON.stringify(S))}catch(e){}};
-const say=t=>$('msg').textContent=t;
-const pairs=()=>S.fills.slice(1).map((f,i)=>({km:f.odo-S.fills[i].odo,l:S.fills[i].l,t:f.t}));
-const mil=a=>{const l=a.reduce((s,x)=>s+x.l,0);return l?a.reduce((s,x)=>s+x.km,0)/l:0};
-const avg=()=>mil(pairs().concat(old.map(r=>({km:r.d,l:r.l}))));
-const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
-const day=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function live(){const r=S.live||{km:0,top:0};const s=S.live?(Date.now()-r.t)/1000:0;
-$('speed').textContent=Math.round(now);$('dist').textContent=r.km.toFixed(2)+' km';$('time').textContent=clock(s);
-$('aspd').textContent=r.km>0&&s>0?(r.km/s*3600).toFixed(1)+' km/h':'--';$('top').textContent=Math.round(r.top)+' km/h';
-$('ride').textContent=S.live?'Stop ride':'Start ride';petrol(r.km)}
-function petrol(km){const a=avg(),m=a||45,left=Math.max(0,S.left-km/m);
-$('left').textContent=left.toFixed(2)+' L';$('range').textContent=Math.round(left*m)+' km'+(a?'':' (assumes 45 km/L)');
-$('low').textContent=left<0.8?'⚠️ Low petrol. Fill soon.':''}
-function row(t,list,i){return '<li>'+t+' <button class="alt" data-l="'+list+'" data-i="'+i+'">Delete</button></li>'}
-function show(){
-const d=new Date(),total=(name,same)=>{const t=S.trips.filter(x=>same(new Date(x.t))),f=S.fills.filter(x=>same(new Date(x.t))),m=mil(pairs().filter(x=>same(new Date(x.t))));
-return '<li><b>'+name+'</b>: '+sum(t,'km').toFixed(1)+' km, ₹'+sum(f,'money').toFixed(0)+' spent, mileage '+(m?m.toFixed(1)+' km/L':'--')+'</li>'};
-$('totals').innerHTML=total('Today',x=>x.toDateString()===d.toDateString())+total('This month',x=>x.getMonth()===d.getMonth()&&x.getFullYear()===d.getFullYear())+'<li><b>Overall mileage</b>: '+(avg()?avg().toFixed(1)+' km/L':'needs two fills')+'</li>';
-$('fills').innerHTML=S.fills.map((f,i)=>{const n=S.fills[i+1];return row(day(f.t)+': ₹'+f.money+', '+f.l.toFixed(2)+' L at '+f.odo+' km'+(n?', '+((n.odo-f.odo)/f.l).toFixed(1)+' km/L':''),'fills',i)}).reverse().join('')||'<li>No fills yet.</li>';
-$('trips').innerHTML=S.trips.map((r,i)=>row(day(r.t)+': '+r.km.toFixed(2)+' km in '+clock(r.sec)+', average '+(r.sec?(r.km/r.sec*3600).toFixed(1):0)+' km/h, top '+Math.round(r.top),'trips',i)).reverse().join('')||'<li>No rides yet.</li>';
-$('tank').value=S.tank;live()}
-function dist(a,b){const k=Math.PI/180,x=(b.longitude-a.longitude)*k*Math.cos((a.latitude+b.latitude)*k/2),y=(b.latitude-a.latitude)*k;return Math.hypot(x,y)*6371}
-function gps(){if(!navigator.geolocation){say('GPS is not available. The timer still works.');return}
-watch=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(!S.live)return;if(c.accuracy>30){say('Weak GPS: accurate only to '+Math.round(c.accuracy)+' m. Go into open sky and turn on precise location.');return}say('GPS working. Accuracy '+Math.round(c.accuracy)+' m.');
-const pt={c,t:p.timestamp};if(!last){last=pt;return}
-const km=dist(last.c,c),h=(pt.t-last.t)/3600000;if(h<=0)return;
-let sp=c.speed!=null?c.speed*3.6:km/h;if(sp>150)return;
-if(km<0.008){if(sp<3)now=0;return}
-now=sp;S.live.km+=km;S.live.top=Math.max(S.live.top,sp);last=pt;say('GPS working.');save()},
-e=>{now=0;say(e.code===1?'Location permission is blocked. Allow it for this site in Chrome settings.':location.protocol!=='https:'?'GPS needs an https web link, not a downloaded file.':'No GPS signal yet (error '+e.code+'). Check that phone location is on.')},{enableHighAccuracy:true})}
-async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
-$('ride').onclick=()=>{if(!S.live){S.live={t:Date.now(),km:0,top:0};last=null;say('Looking for GPS…');gps();awake()}
-else{const r=S.live,trip={t:r.t,sec:(Date.now()-r.t)/1000,km:r.km,top:r.top};S.trips.push(trip);S.left=Math.max(0,S.left-r.km/(avg()||45));S.live=null;now=0;
-if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;if(lock)lock.release();
-$('manualBox').hidden=$('addkm').hidden=r.km>0;say('Ride saved.')}save();show()};
-$('addkm').onclick=()=>{const k=v('manual'),r=S.trips[S.trips.length-1];if(!(k>0)||!r){say('Enter the km first.');return}
-r.km=k;S.left=Math.max(0,S.left-k/(avg()||45));$('manual').value='';$('manualBox').hidden=$('addkm').hidden=true;save();show();say('Distance added.')};
-$('fill').onclick=()=>{const money=v('money'),l=money/v('price'),odo=v('odo'),p=S.fills[S.fills.length-1];
-if(!(l>0)||!(odo>=0)){say('Enter money, price and meter reading.')}else if(p&&odo<=p.odo){say('Meter reading must be higher than the last fill.')}else if(S.left+l>S.tank){say('That is more than the tank can hold. Correct the petrol in tank first.')}
-else{S.fills.push({t:Date.now(),money,l,odo});S.left+=l;$('odo').value='';save();show();say('Fill saved.')}$('msg').scrollIntoView({block:'center'})};
-$('fix').onchange=()=>{const x=v('fix');if(x>=0&&x<=S.tank){S.left=x;save();show()}$('fix').value=''};
-$('tank').onchange=()=>{if(v('tank')>0){S.tank=v('tank');save();show()}};
-document.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;if(b.textContent==='Delete'){b.textContent='Tap again to delete';return}S[b.dataset.l].splice(+b.dataset.i,1);save();show()};
-if(S.live){gps();awake()}
-setInterval(()=>{if(S.live)live()},1000);show();
-</script></body></html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Petrol mileage meter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <h1>Petrol mileage meter</h1>
+    <section class="dash">
+      <div class="big" id="speed">0</div>
+      <div>km/h now</div>
+      <div class="grid">
+        <div class="stat"><span>Distance</span><b id="dist">0.00 km</b></div>
+        <div class="stat"><span>Riding time</span><b id="time">0:00</b></div>
+        <div class="stat"><span>Average speed</span><b id="aspd">--</b></div>
+        <div class="stat"><span>Top speed</span><b id="top">0 km/h</b></div>
+      </div><button id="ride">Start ride</button>
+    </section>
+    <p id="msg" role="status"></p>
+    <label id="manualBox" hidden>GPS found no distance. Type the km you rode<input id="manual" type="number" inputmode="decimal"></label>
+    <button id="addkm" hidden>Add distance</button>
+    <h2>Petrol left (estimate)</h2>
+    <div class="grid">
+      <div class="stat"><span>In tank</span><b id="left">--</b></div>
+      <div class="stat"><span>Can go about</span><b id="range">--</b></div>
+    </div>
+    <p id="low" role="alert"></p>
+    <div class="grid"><label>Correct petrol in tank (L)<input id="fix" type="number" inputmode="decimal"></label><label>Tank capacity (L)<input id="tank" type="number" inputmode="decimal"></label></div>
+    <h2>Add petrol fill</h2>
+    <div class="grid">
+      <label>Money (₹)<input id="money" type="number" inputmode="decimal" value="150"></label>
+      <label>Price per litre (₹)<input id="price" type="number" inputmode="decimal" value="116"></label>
+    </div>
+    <label>Meter reading now (km)<input id="odo" type="number" inputmode="decimal"></label>
+    <button id="fill">Save fill</button>
+    <p><small>For correct mileage, fill when the bike reaches reserve each time.</small></p>
+    <h2>Totals</h2>
+    <ul id="totals"></ul>
+    <h2>Fuel log</h2>
+    <ul id="fills"></ul>
+    <h2>Ride history</h2>
+    <ul id="trips"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
