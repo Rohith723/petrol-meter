@@ -9,6 +9,14 @@ Mileage and fuel log for bikes, scooters, cars and other petrol vehicles. Runs i
 ## Screenshots
 <img src="1-dashboard.png" width="200"> <img src="2-fuel.png" width="200">
 <img src="3-history.png" width="200"> <img src="4-guide.png" width="200">
+<img src="5-ev.png" width="200">
+
+## EV mode
+- Battery percentage and range estimate, with warnings at 30% and 20%
+- Learns your real range from your rides
+- "Can I reach?" check with a 20% reserve
+
+It cannot read the battery or prevent sudden shutdowns.
 
 ## Why I built it
 My analog fuel gauge does not tell me how many litres are left, so I wanted an easy way to estimate petrol and mileage.
@@ -17,7 +25,6 @@ My analog fuel gauge does not tell me how many litres are left, so I wanted an e
 - GPS speed, distance and ride history with times
 - Petrol fill log, mileage, and daily and monthly totals
 - Fuel estimate from a photo of the gauge (you mark four points)
-- Low petrol alarm while the app is open
 - Service, insurance and PUC reminders
 - Backup and restore
 - Add to Home screen and offline use
