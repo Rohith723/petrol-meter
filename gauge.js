@@ -8,42 +8,37 @@ const gaugeSteps = [
   'Tap the tip of the needle.',
 ];
 
-const canvas = $('gaugeCanvas');
-const pen = canvas.getContext('2d');
-const photo = new Image();
+const box = $('gaugeBox');
+const photo = $('gaugeImg');
 let points = [];
 let gaugeLitres = null;
-
-function redraw() {
-  pen.drawImage(photo, 0, 0, canvas.width, canvas.height);
-  pen.fillStyle = '#00e5ff';
-  points.forEach(p => {
-    pen.beginPath();
-    pen.arc(p.x, p.y, 6, 0, Math.PI * 2);
-    pen.fill();
-  });
-}
 
 function restart() {
   points = [];
   gaugeLitres = null;
+  box.querySelectorAll('.dot').forEach(dot => dot.remove());
   $('useGauge').hidden = true;
   $('gaugeText').textContent = gaugeSteps[0];
-  redraw();
 }
 
 $('gaugePhoto').onchange = event => {
   const file = event.target.files[0];
   if (!file) return;
-  photo.onload = () => {
-    canvas.width = 800;
-    canvas.height = Math.round(800 * photo.height / photo.width);
-    canvas.hidden = false;
-    $('gaugeAgain').hidden = false;
-    restart();
-    URL.revokeObjectURL(photo.src);
+  const reader = new FileReader();
+  reader.onload = () => {
+    photo.src = reader.result;
   };
-  photo.src = URL.createObjectURL(file);
+  reader.readAsDataURL(file);
+};
+
+photo.onload = () => {
+  box.hidden = false;
+  $('gaugeAgain').hidden = false;
+  restart();
+};
+
+photo.onerror = () => {
+  $('gaugeText').textContent = 'This photo could not be opened. Try a screenshot of it, or a JPG.';
 };
 
 // Angle of a point seen from the needle centre
@@ -51,15 +46,20 @@ function angleOf(point) {
   return Math.atan2(point.x - points[0].x, points[0].y - point.y);
 }
 
-canvas.onclick = event => {
+photo.onclick = event => {
   if (points.length >= 4) return;
-  const box = canvas.getBoundingClientRect();
-  const scale = canvas.width / box.width;
-  points.push({
-    x: (event.clientX - box.left) * scale,
-    y: (event.clientY - box.top) * scale,
-  });
-  redraw();
+  const area = photo.getBoundingClientRect();
+  const x = event.clientX - area.left;
+  const y = event.clientY - area.top;
+
+  // Divide both by the width, so angles stay correct if the screen rotates
+  points.push({ x: x / area.width, y: y / area.width });
+
+  const dot = document.createElement('span');
+  dot.className = 'dot';
+  dot.style.left = (x / area.width) * 100 + '%';
+  dot.style.top = (y / area.height) * 100 + '%';
+  box.appendChild(dot);
 
   if (points.length < 4) {
     $('gaugeText').textContent = gaugeSteps[points.length];
