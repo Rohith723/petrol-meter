@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV battery: Petrol Meter</title><link rel="stylesheet" href="style.css">
+</head><body><main>
+<p><a href="./">← Petrol vehicles</a></p>
+<h1>EV battery</h1>
+<div class="dash"><h2 style="color:#fff" id="pct">--</h2><p id="range">Enter your details below</p><button id="ride">Start ride</button></div>
+<p id="msg" role="alert"></p>
+<label>Battery % on your dashboard now<input id="now" type="number" inputmode="numeric"></label>
+<label>Your real range on a full charge (km)<input id="full" type="number" inputmode="numeric"></label>
+<button id="save">Save</button>
+<label>Can I reach? Distance to go (km)<input id="trip" type="number" inputmode="decimal"></label>
+<p id="reach"></p>
+<p><small>Estimates only. An EV can cut off early on hills, with two riders, in cold, or with a weak battery. Stop safely if power drops, and get sudden cut-offs checked by a service centre. Keep the screen on and do not use the phone while riding.</small></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let ev = { pct: null, full: 0 }, watch = null, last = null, ridden = 0, warned = 100, audio;
+try { ev = Object.assign(ev, JSON.parse(localStorage.getItem('ev'))); } catch (e) {}
+const save = () => { try { localStorage.setItem('ev', JSON.stringify(ev)); } catch (e) {} };
+const percent = () => Math.max(0, ev.pct - (ridden / ev.full) * 100);
+// Keep 20% as a safety reserve
+const usable = () => Math.max(0, ((percent() - 20) / 100) * ev.full);
+
+function buzz() {
+  if (navigator.vibrate) navigator.vibrate([500, 200, 500]);
+  if (!audio) return;
+  const tone = audio.createOscillator();
+  tone.frequency.value = 880; tone.connect(audio.destination);
+  tone.start(); tone.stop(audio.currentTime + 1);
+}
+
+function show() {
+  if (ev.pct === null || !ev.full) return;
+  const p = percent();
+  $('pct').textContent = Math.round(p) + '% (estimate)';
+  $('range').textContent = `About ${Math.round(usable())} km before the 20% reserve`;
+  const level = p <= 20 ? 20 : p <= 30 ? 30 : 100;
+  if (level < warned) {
+    $('msg').textContent = level === 20 ? '⚠️ Battery very low. Charge now.' : '⚠️ Battery low. Head to a charger.';
+    buzz();
+  }
+  if (level === 100) $('msg').textContent = '';
+  warned = level;
+  const need = parseFloat($('trip').value);
+  $('reach').textContent = need > 0 ? (need <= usable() ? '✅ Likely, with reserve left.' : '❌ Charge before this trip.') : '';
+}
+
+function km(a, b) {
+  const k = Math.PI / 180;
+  return Math.hypot((b.longitude - a.longitude) * k * Math.cos(a.latitude * k), (b.latitude - a.latitude) * k) * 6371;
+}
+
+document.addEventListener('click', () => { audio = audio || new AudioContext(); audio.resume(); });
+
+$('save').onclick = () => {
+  const p = parseFloat($('now').value), full = parseFloat($('full').value) || ev.full;
+  if (!(p >= 0 && p <= 100) || !(full > 0)) { $('msg').textContent = 'Enter battery 0 to 100 and your range.'; return; }
+  ev = { pct: p, full }; ridden = 0; warned = 100; save(); show();
+};
+$('trip').oninput = show;
+$('ride').onclick = () => {
+  if (watch !== null) {
+    navigator.geolocation.clearWatch(watch); watch = null;
+    ev.pct = percent(); ridden = 0; save();
+    $('ride').textContent = 'Start ride'; return;
+  }
+  if (ev.pct === null || !ev.full) { $('msg').textContent = 'Save your battery % and range first.'; return; }
+  last = null; $('ride').textContent = 'Stop ride';
+  watch = navigator.geolocation.watchPosition(pos => {
+    if (pos.coords.accuracy > 30) return;
+    if (!last) { last = pos.coords; return; }
+    const d = km(last, pos.coords);
+    if (d > 0.01) { ridden += d; last = pos.coords; show(); }
+  }, () => { $('msg').textContent = 'GPS not available. Enter your battery % again after the ride.'; }, { enableHighAccuracy: true });
+};
+$('full').value = ev.full || '';
+show();
+</script></body></html>
