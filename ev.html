@@ -10,6 +10,12 @@
 <label>Battery % on your dashboard now<input id="now" type="number" inputmode="numeric"></label>
 <label>Your real range on a full charge (km)<input id="full" type="number" inputmode="numeric"></label>
 <button id="save">Save</button>
+<label>Km your dashboard says are left<input id="dash" type="number" inputmode="decimal"></label>
+<p id="compare"></p>
+<h2>Correct the range</h2>
+<label>After a ride: battery % on dashboard<input id="after" type="number" inputmode="numeric"></label>
+<label>Km you rode (meter or GPS)<input id="rode" type="number" inputmode="decimal"></label>
+<button id="learn">Learn from this ride</button>
 <label>Can I reach? Distance to go (km)<input id="trip" type="number" inputmode="decimal"></label>
 <p id="reach"></p>
 <p><small>Estimates only. An EV can cut off early on hills, with two riders, in cold, or with a weak battery. Stop safely if power drops, and get sudden cut-offs checked by a service centre. Keep the screen on and do not use the phone while riding.</small></p>
@@ -43,6 +49,8 @@ function show() {
   }
   if (level === 100) $('msg').textContent = '';
   warned = level;
+  const shown = parseFloat($('dash').value), real = (p / 100) * ev.full;
+  $('compare').textContent = shown > 0 ? `Dashboard: ${shown} km. Your riding suggests about ${Math.round(real)} km to empty.` : '';
   const need = parseFloat($('trip').value);
   $('reach').textContent = need > 0 ? (need <= usable() ? '✅ Likely, with reserve left.' : '❌ Charge before this trip.') : '';
 }
@@ -57,14 +65,33 @@ document.addEventListener('click', () => { audio = audio || new AudioContext(); 
 $('save').onclick = () => {
   const p = parseFloat($('now').value), full = parseFloat($('full').value) || ev.full;
   if (!(p >= 0 && p <= 100) || !(full > 0)) { $('msg').textContent = 'Enter battery 0 to 100 and your range.'; return; }
-  ev = { pct: p, full }; ridden = 0; warned = 100; save(); show();
+  ev = { pct: p, from: p, full, rides: ev.rides || 0 }; ridden = 0; warned = 100; save(); show();
 };
 $('trip').oninput = show;
+$('dash').oninput = show;
+$('learn').onclick = () => {
+  const after = parseFloat($('after').value), rode = parseFloat($('rode').value);
+  const used = ev.from - after;
+  if (!(used >= 5 && rode > 0 && after >= 0)) {
+    $('msg').textContent = 'Save your battery % before the ride, then ride until at least 5% is used.';
+    return;
+  }
+  const measured = (rode / used) * 100;
+  // Blend with earlier rides so one unusual trip does not change everything
+  ev.full = ev.rides ? ev.full * 0.7 + measured * 0.3 : measured;
+  ev.rides = (ev.rides || 0) + 1;
+  ev.pct = ev.from = after; ridden = 0; warned = 100;
+  save(); show();
+  $('full').value = Math.round(ev.full);
+  $('after').value = $('rode').value = '';
+  $('msg').textContent = `Updated: about ${Math.round(ev.full)} km on a full charge (${ev.rides} rides).`;
+};
 $('ride').onclick = () => {
   if (watch !== null) {
     navigator.geolocation.clearWatch(watch); watch = null;
-    ev.pct = percent(); ridden = 0; save();
-    $('ride').textContent = 'Start ride'; return;
+    ev.pct = percent(); save();
+    $('rode').value = ridden.toFixed(1); ridden = 0;
+    $('ride').textContent = 'Start ride'; show(); return;
   }
   if (ev.pct === null || !ev.full) { $('msg').textContent = 'Save your battery % and range first.'; return; }
   last = null; $('ride').textContent = 'Stop ride';
