@@ -69,6 +69,7 @@ $('restore').onchange = async event => {
       guess: Number(saved.guess) || 0,
       fills: cleanList(saved.fills, ['t', 'money', 'l', 'odo']),
       trips: cleanList(saved.trips, ['t', 'sec', 'km', 'top']),
+      readings: cleanList(saved.readings || [], ['t', 'odo', 'left']),
       serviceAt: Number(saved.serviceAt) || 0,
       insurance: String(saved.insurance || ''),
       puc: String(saved.puc || ''),
