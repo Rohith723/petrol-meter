@@ -33,7 +33,14 @@
     </div>
     <p id="low" role="alert"></p>
     <div class="grid"><label>Correct petrol in tank (L)<input id="fix" type="number" inputmode="decimal"></label><label>Your bike mileage, if known (km/L)<input id="guess" type="number" inputmode="decimal"></label><label>Tank capacity (L)<input id="tank" type="number" inputmode="decimal"></label></div>
-    <h2>Add petrol fill</h2>
+    <h2>Check fuel from a photo</h2>
+  <label>Take a clear, straight photo of the fuel gauge<input id="gaugePhoto" type="file" accept="image/*"></label>
+  <p id="gaugeText" role="status"></p>
+  <canvas id="gaugeCanvas" hidden></canvas>
+  <button id="useGauge" hidden>Use this value</button>
+  <button id="gaugeAgain" hidden>Start again</button>
+
+  <h2>Add petrol fill</h2>
     <div class="grid">
       <label>Money (₹)<input id="money" type="number" inputmode="decimal" placeholder="Amount paid"></label>
       <label>Price per litre (₹)<input id="price" type="number" inputmode="decimal" placeholder="Today's price"></label>
@@ -61,6 +68,7 @@
   </main>
   <script src="script.js"></script>
   <script src="extras.js"></script>
+  <script src="gauge.js"></script>
 </body>
 
 </html>
