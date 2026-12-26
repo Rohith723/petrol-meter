@@ -1,7 +1,14 @@
 // App layout: group the page into cards and bottom tabs. Load this last.
 (() => {
   const main = document.querySelector('main');
-  const tabs = [['home', '🏠', 'Home'], ['fuel', '⛽', 'Fuel'], ['history', '📋', 'History'], ['more', '⚙️', 'More']];
+  // Simple line icons drawn as SVG
+  const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+  const tabs = [
+    ['home', icon('<path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/>'), 'Home'],
+    ['fuel', icon('<path d="M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h12M6.5 7h5v4h-5zM14 9h2a2 2 0 012 2v6a1.5 1.5 0 003 0V8l-3-3"/>'), 'Fuel'],
+    ['history', icon('<path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.4M5 2v4.6h4.6M12 7v5l3.5 2"/>'), 'History'],
+    ['more', icon('<path d="M4 6h16M4 12h16M4 18h16"/>'), 'More']
+  ];
   const card = (tab, title) => {
     const box = document.createElement('section');
     box.className = 'panel';
@@ -60,10 +67,10 @@
     nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
     scrollTo(0, 0);
   };
-  tabs.forEach(([name, icon, label]) => {
+  tabs.forEach(([name, svg, label]) => {
     const button = document.createElement('button');
     button.dataset.tab = name;
-    button.innerHTML = `<span>${icon}</span>${label}`;
+    button.innerHTML = `<span>${svg}</span>${label}`;
     button.onclick = () => open(name);
     nav.append(button);
   });
