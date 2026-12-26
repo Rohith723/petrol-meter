@@ -148,3 +148,11 @@ li button { background: none; color: #9d1c23; border-color: #9d1c23; }
   background: #00e5ff;
   pointer-events: none;
 }
+
+/* final colour choice: petrol green and off-white, red for the ride button */
+body { background: #f3f4ef; color: #1e2622; }
+h1, h2 { color: #1f4d3a; }
+h2 { border-bottom-color: #1f4d3a; }
+.dash { background: #1f4d3a; }
+button { background: #1f4d3a; color: #fff; }
+#ride { background: #c8382d; color: #fff; }
