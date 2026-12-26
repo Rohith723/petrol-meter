@@ -12,6 +12,7 @@
 <body>
   <main>
     <h1>Petrol mileage meter</h1>
+  <p>🏍️ Enter your tank capacity, save each petrol fill, then tap Start ride.</p>
     <section class="dash">
       <div class="big" id="speed">0</div>
       <div>km/h now</div>
@@ -40,7 +41,18 @@
     <label>Meter reading now (km)<input id="odo" type="number" inputmode="decimal"></label>
     <button id="fill">Save fill</button>
     <p><small>For correct mileage, fill when the bike reaches reserve each time.</small></p>
-    <h2>Totals</h2>
+    <h2>Reminders</h2>
+  <ul id="reminders"></ul>
+  <label>Next service at (meter km)<input id="serviceAt" type="number" inputmode="decimal"></label>
+  <label>Insurance expiry<input id="insurance" type="date"></label>
+  <label>PUC expiry<input id="puc" type="date"></label>
+  <button id="saveReminders">Save reminders</button>
+
+  <h2>Backup</h2>
+  <button id="backup">Download backup</button>
+  <label>Restore from a backup file (replaces current data)<input id="restore" type="file" accept=".json,application/json"></label>
+
+  <h2>Totals</h2>
     <ul id="totals"></ul>
     <h2>Fuel log</h2>
     <ul id="fills"></ul>
@@ -48,6 +60,7 @@
     <ul id="trips"></ul>
   </main>
   <script src="script.js"></script>
+  <script src="extras.js"></script>
 </body>
 
 </html>
