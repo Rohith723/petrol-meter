@@ -4,7 +4,8 @@ const $ = id => document.getElementById(id),
 
 // Saved data
 let data = {
-    tank: 4.5,
+    tank: 0,
+    guess: 0,
     left: 0,
     fills: [],
     trips: [],
@@ -67,10 +68,16 @@ function live() {
 
 function petrol(km) {
   const a = avg(),
-    m = a || 45,
+    m = a || data.guess,
     left = Math.max(0, data.left - km / m);
+  if (!m) {
+    $('left').textContent = data.left.toFixed(2) + ' L';
+    $('range').textContent = 'Enter your mileage';
+    $('low').textContent = '';
+    return;
+  }
   $('left').textContent = left.toFixed(2) + ' L';
-  $('range').textContent = Math.round(left * m) + ' km' + (a ? '' : ' (assumes 45 km/L)');
+  $('range').textContent = Math.round(left * m) + ' km' + (a ? '' : ' (from your estimate)');
   $('low').textContent = left < 0.8 ? '⚠️ Low petrol. Fill soon.' : ''
 }
 
@@ -94,7 +101,8 @@ function show() {
     return row(day(f.t) + ': ₹' + f.money + ', ' + f.l.toFixed(2) + ' L at ' + f.odo + ' km' + (n ? ', ' + ((n.odo - f.odo) / f.l).toFixed(1) + ' km/L' : ''), 'fills', i)
   }).reverse().join('') || '<li>No fills yet.</li>';
   $('trips').innerHTML = data.trips.map((r, i) => row(day(r.t) + ': ' + r.km.toFixed(2) + ' km in ' + clock(r.sec) + ', average ' + (r.sec ? (r.km / r.sec * 3600).toFixed(1) : 0) + ' km/h, top ' + Math.round(r.top), 'trips', i)).reverse().join('') || '<li>No rides yet.</li>';
-  $('tank').value = data.tank;
+  $('tank').value = data.tank || '';
+  $('guess').value = data.guess || '';
   live()
 }
 
@@ -178,7 +186,7 @@ $('ride').onclick = () => {
         top: r.top
       };
     data.trips.push(trip);
-    data.left = Math.max(0, data.left - r.km / (avg() || 45));
+    data.left = Math.max(0, data.left - r.km / (avg() || data.guess || Infinity));
     data.live = null;
     now = 0;
     if (watch !== null) navigator.geolocation.clearWatch(watch);
@@ -198,7 +206,7 @@ $('addkm').onclick = () => {
     return
   }
   r.km = k;
-  data.left = Math.max(0, data.left - k / (avg() || 45));
+  data.left = Math.max(0, data.left - k / (avg() || data.guess || Infinity));
   $('manual').value = '';
   $('manualBox').hidden = $('addkm').hidden = true;
   save();
@@ -212,7 +220,9 @@ $('fill').onclick = () => {
     l = money / readNumber('price'),
     odo = readNumber('odo'),
     p = data.fills[data.fills.length - 1];
-  if (!(l > 0) || !(odo >= 0)) {
+  if (!data.tank) {
+    showMessage('Enter your tank capacity first.');
+  } else if (!(l > 0) || !(odo >= 0)) {
     showMessage('Enter money, price and meter reading.')
   } else if (p && odo <= p.odo) {
     showMessage('Meter reading must be higher than the last fill.')
@@ -237,7 +247,7 @@ $('fill').onclick = () => {
 };
 $('fix').onchange = () => {
   const x = readNumber('fix');
-  if (x >= 0 && x <= data.tank) {
+  if (x >= 0 && (!data.tank || x <= data.tank)) {
     data.left = x;
     save();
     show()
@@ -270,3 +280,9 @@ setInterval(() => {
   if (data.live) live()
 }, 1000);
 show();
+// Each rider's own mileage estimate
+$('guess').onchange = () => {
+  data.guess = readNumber('guess') > 0 ? readNumber('guess') : 0;
+  save();
+  show();
+};
