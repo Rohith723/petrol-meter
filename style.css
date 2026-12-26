@@ -80,3 +80,42 @@ li button {
 }
 
 #low { color: #a11; font-weight: bold; }
+
+/* speedometer dial */
+.big {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+  padding-top: 178px;
+  font: bold 34px/1 Arial, sans-serif;
+  color: #fff;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2797%27%20fill%3D%27%23050505%27%20stroke%3D%27%23bbb%27%20stroke-width%3D%275%27/%3E%3Cline%20x1%3D%2736.4%27%20y1%3D%27163.6%27%20x2%3D%2743.4%27%20y2%3D%27156.6%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.5%27/%3E%3Ctext%20x%3D%2752.6%27%20y%3D%27147.4%27%20dy%3D%274%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2712%27%20fill%3D%27%23fff%27%3E0%3C/text%3E%3Cline%20x1%3D%2725.2%27%20y1%3D%27150.0%27%20x2%3D%2729.3%27%20y2%3D%27147.2%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%2716.9%27%20y1%3D%27134.4%27%20x2%3D%2721.5%27%20y2%3D%27132.5%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%2711.7%27%20y1%3D%27117.6%27%20x2%3D%2716.6%27%20y2%3D%27116.6%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%2710.0%27%20y1%3D%27100.0%27%20x2%3D%2720.0%27%20y2%3D%27100.0%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.5%27/%3E%3Ctext%20x%3D%2733.0%27%20y%3D%27100.0%27%20dy%3D%274%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2712%27%20fill%3D%27%23fff%27%3E20%3C/text%3E%3Cline%20x1%3D%2711.7%27%20y1%3D%2782.4%27%20x2%3D%2716.6%27%20y2%3D%2783.4%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%2716.9%27%20y1%3D%2765.6%27%20x2%3D%2721.5%27%20y2%3D%2767.5%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%2725.2%27%20y1%3D%2750.0%27%20x2%3D%2729.3%27%20y2%3D%2752.8%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%2736.4%27%20y1%3D%2736.4%27%20x2%3D%2743.4%27%20y2%3D%2743.4%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.5%27/%3E%3Ctext%20x%3D%2752.6%27%20y%3D%2752.6%27%20dy%3D%274%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2712%27%20fill%3D%27%23fff%27%3E40%3C/text%3E%3Cline%20x1%3D%2750.0%27%20y1%3D%2725.2%27%20x2%3D%2752.8%27%20y2%3D%2729.3%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%2765.6%27%20y1%3D%2716.9%27%20x2%3D%2767.5%27%20y2%3D%2721.5%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%2782.4%27%20y1%3D%2711.7%27%20x2%3D%2783.4%27%20y2%3D%2716.6%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27100.0%27%20y1%3D%2710.0%27%20x2%3D%27100.0%27%20y2%3D%2720.0%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.5%27/%3E%3Ctext%20x%3D%27100.0%27%20y%3D%2733.0%27%20dy%3D%274%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2712%27%20fill%3D%27%23fff%27%3E60%3C/text%3E%3Cline%20x1%3D%27117.6%27%20y1%3D%2711.7%27%20x2%3D%27116.6%27%20y2%3D%2716.6%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27134.4%27%20y1%3D%2716.9%27%20x2%3D%27132.5%27%20y2%3D%2721.5%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27150.0%27%20y1%3D%2725.2%27%20x2%3D%27147.2%27%20y2%3D%2729.3%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27163.6%27%20y1%3D%2736.4%27%20x2%3D%27156.6%27%20y2%3D%2743.4%27%20stroke%3D%27%23e33%27%20stroke-width%3D%272.5%27/%3E%3Ctext%20x%3D%27147.4%27%20y%3D%2752.6%27%20dy%3D%274%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2712%27%20fill%3D%27%23e33%27%3E80%3C/text%3E%3Cline%20x1%3D%27174.8%27%20y1%3D%2750.0%27%20x2%3D%27170.7%27%20y2%3D%2752.8%27%20stroke%3D%27%23e33%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27183.1%27%20y1%3D%2765.6%27%20x2%3D%27178.5%27%20y2%3D%2767.5%27%20stroke%3D%27%23e33%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27188.3%27%20y1%3D%2782.4%27%20x2%3D%27183.4%27%20y2%3D%2783.4%27%20stroke%3D%27%23e33%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27190.0%27%20y1%3D%27100.0%27%20x2%3D%27180.0%27%20y2%3D%27100.0%27%20stroke%3D%27%23e33%27%20stroke-width%3D%272.5%27/%3E%3Ctext%20x%3D%27167.0%27%20y%3D%27100.0%27%20dy%3D%274%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2712%27%20fill%3D%27%23e33%27%3E100%3C/text%3E%3Cline%20x1%3D%27188.3%27%20y1%3D%27117.6%27%20x2%3D%27183.4%27%20y2%3D%27116.6%27%20stroke%3D%27%23e33%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27183.1%27%20y1%3D%27134.4%27%20x2%3D%27178.5%27%20y2%3D%27132.5%27%20stroke%3D%27%23e33%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27174.8%27%20y1%3D%27150.0%27%20x2%3D%27170.7%27%20y2%3D%27147.2%27%20stroke%3D%27%23e33%27%20stroke-width%3D%271%27/%3E%3Cline%20x1%3D%27163.6%27%20y1%3D%27163.6%27%20x2%3D%27156.6%27%20y2%3D%27156.6%27%20stroke%3D%27%23e33%27%20stroke-width%3D%272.5%27/%3E%3Ctext%20x%3D%27147.4%27%20y%3D%27147.4%27%20dy%3D%274%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-size%3D%2712%27%20fill%3D%27%23e33%27%3E120%3C/text%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* needle: 0 km/h starts at -135deg */
+.big::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 50%;
+  width: 4px;
+  height: 88px;
+  background: #e33;
+  transform-origin: bottom;
+  transform: rotate(calc(-135deg + var(--speed, 0) * 2.25deg));
+  transition: transform 0.8s;
+}
+
+.big::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 11px);
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #999;
+}
+
+#ride { background: #c22; color: #fff; }
