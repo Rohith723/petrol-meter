@@ -7,8 +7,10 @@
 <h1>EV battery</h1>
 <div class="dash"><h2 id="pct">--</h2><p id="range">Enter your details below</p><button id="ride">Start ride</button></div>
 <p id="msg" role="alert"></p>
-<label>Your vehicle<select id="evModel"><option value="">Other / not listed</option></select></label>
+<label>Vehicle type<select id="vehicleType"><option value="">Choose type</option></select></label>
+  <label>Your vehicle<select id="evModel"><option value="">Other / not listed</option></select></label>
   <p id="claim"></p>
+  <p><a href="vehicle-mileage-list.pdf">Full vehicle mileage list (PDF)</a></p>
   <label>Battery % on your dashboard now<input id="now" type="number" inputmode="numeric"></label>
 <label>Your real range on a full charge (km)<input id="full" type="number" inputmode="numeric"></label>
 <button id="save">Save</button>
@@ -106,5 +108,5 @@ $('ride').onclick = () => {
 };
 $('full').value = ev.full || '';
 show();
-</script><script src="models.js?v=2"></script>
+</script><script src="models.js?v=3"></script>
 </body></html>
