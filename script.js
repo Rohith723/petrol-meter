@@ -100,7 +100,7 @@ function show() {
     const n = data.fills[i + 1];
     return row(day(f.t) + ': ₹' + f.money + ', ' + f.l.toFixed(2) + ' L at ' + f.odo + ' km' + (n ? ', ' + ((n.odo - f.odo) / f.l).toFixed(1) + ' km/L' : ''), 'fills', i)
   }).reverse().join('') || '<li>No fills yet.</li>';
-  $('trips').innerHTML = data.trips.map((r, i) => row(day(r.t) + ': ' + r.km.toFixed(2) + ' km in ' + clock(r.sec) + ', average ' + (r.sec ? (r.km / r.sec * 3600).toFixed(1) : 0) + ' km/h, top ' + Math.round(r.top), 'trips', i)).reverse().join('') || '<li>No rides yet.</li>';
+  $('trips').innerHTML = data.trips.map((r, i) => row(day(r.t) + ', ' + timeOfDay(r.t) + ' to ' + timeOfDay(r.t + r.sec * 1000) + ': ' + r.km.toFixed(2) + ' km in ' + clock(r.sec) + ', average ' + (r.sec ? (r.km / r.sec * 3600).toFixed(1) : 0) + ' km/h, top ' + Math.round(r.top), 'trips', i)).reverse().join('') || '<li>No rides yet.</li>';
   $('tank').value = data.tank || '';
   $('guess').value = data.guess || '';
   live()
@@ -286,3 +286,11 @@ $('guess').onchange = () => {
   save();
   show();
 };
+
+// Clock time such as 2:10 pm
+function timeOfDay(t) {
+  return new Date(t).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+}
+
+// Redraw now that times can be shown
+show();
