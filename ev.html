@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EV battery: Petrol Meter</title><link rel="stylesheet" href="style.css?v=10">
+<title>EV battery: Petrol Meter</title><link rel="stylesheet" href="style.css?v=11">
 </head><body><main>
 <p><a href="./">← Petrol vehicles</a></p>
 <h1>EV battery</h1>
 <div class="dash"><h2 id="pct">--</h2><p id="range">Enter your details below</p><button id="ride">Start ride</button></div>
 <p id="msg" role="alert"></p>
-<label>Battery % on your dashboard now<input id="now" type="number" inputmode="numeric"></label>
+<label>Your vehicle<select id="evModel"><option value="">Other / not listed</option></select></label>
+  <p id="claim"></p>
+  <label>Battery % on your dashboard now<input id="now" type="number" inputmode="numeric"></label>
 <label>Your real range on a full charge (km)<input id="full" type="number" inputmode="numeric"></label>
 <button id="save">Save</button>
 <label>Km your dashboard says are left<input id="dash" type="number" inputmode="decimal"></label>
@@ -65,7 +67,7 @@ document.addEventListener('click', () => { audio = audio || new AudioContext(); 
 $('save').onclick = () => {
   const p = parseFloat($('now').value), full = parseFloat($('full').value) || ev.full;
   if (!(p >= 0 && p <= 100) || !(full > 0)) { $('msg').textContent = 'Enter battery 0 to 100 and your range.'; return; }
-  ev = { pct: p, from: p, full, rides: ev.rides || 0 }; ridden = 0; warned = 100; save(); show();
+  ev = { pct: p, from: p, full, rides: ev.rides || 0, model: ev.model }; ridden = 0; warned = 100; save(); show();
 };
 $('trip').oninput = show;
 $('dash').oninput = show;
@@ -104,4 +106,5 @@ $('ride').onclick = () => {
 };
 $('full').value = ev.full || '';
 show();
-</script></body></html>
+</script><script src="models.js?v=2"></script>
+</body></html>
