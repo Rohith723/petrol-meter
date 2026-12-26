@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 
 <body>
@@ -18,15 +18,18 @@
     <h1>Petrol Meter</h1>
   <p>Know your mileage, fuel and rides.</p>
   <p>🏍️ Enter your tank capacity, save each petrol fill, then tap Start ride.</p>
-    <div id="guide" hidden>
-    <b>Start in 3 steps</b>
-    <ol>
-      <li>Enter your tank capacity.</li>
-      <li>Save your petrol fill.</li>
-      <li>Tap Start ride before you set off.</li>
-    </ol>
-    <button id="closeGuide">Got it</button>
+    <div id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="card">
+      <div class="track"><div id="guideBar"></div></div>
+      <div id="guideIcon" aria-hidden="true"></div>
+      <small id="guideCount"></small>
+      <h2 id="guideTitle"></h2>
+      <p id="guideBody"></p>
+      <div class="grid"><button id="guideBack">Back</button><button id="guideNext">Next</button></div>
+      <button id="guideSkip">Skip guide</button>
+    </div>
   </div>
+  <button id="openGuide">How to use this app</button>
   <section class="dash">
       <div class="big" id="speed">0</div>
       <div>km/h now</div>
@@ -82,11 +85,20 @@
     <ul id="trips"></ul>
   <button id="share">Share this app</button>
   <p id="feedbackLine" hidden><a id="feedback" target="_blank" rel="noopener">Send feedback</a> (needs a GitHub account)</p>
+<div id="installBar" hidden><b>Install Petrol Meter</b><br>Open it from your home screen like an app.
+    <div class="grid"><button id="installYes">Install</button><button id="installNo">Not now</button></div></div>
 </main>
-  <script src="script.js?v=6"></script>
-  <script src="extras.js?v=6"></script>
-  <script src="gauge.js?v=6"></script>
-  <script src="share.js"></script>
+  <div id="bar" hidden>
+    <span id="barText"></span>
+    <button id="barButton"></button>
+    <button id="barClose" aria-label="Close">✕</button>
+  </div>
+  <script src="script.js?v=7"></script>
+  <script src="extras.js?v=7"></script>
+  <script src="gauge.js?v=7"></script>
+  <script src="share.js?v=7"></script>
+  <script src="guide.js"></script>
+  <script src="install.js"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 
