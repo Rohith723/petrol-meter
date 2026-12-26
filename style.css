@@ -134,3 +134,6 @@ li button { background: none; color: #ff9d9d; border-color: #ff9d9d; }
 
 /* keep hidden items hidden */
 [hidden] { display: none !important; }
+
+/* fuel gauge photo */
+#gaugeCanvas { width: 100%; border-radius: 8px; touch-action: manipulation; }
