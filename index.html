@@ -37,6 +37,7 @@
   <label>Take a clear, straight photo of the fuel gauge<input id="gaugePhoto" type="file" accept="image/*"></label>
   <p id="gaugeText" role="status"></p>
   <div id="gaugeBox" hidden><img id="gaugeImg" alt="Your fuel gauge photo"></div>
+  <label id="gaugeOdoBox">Meter reading in this photo (km)<input id="gaugeOdo" type="number" inputmode="decimal"></label>
   <button id="useGauge" hidden>Use this value</button>
   <button id="gaugeAgain" hidden>Start again</button>
 
@@ -67,8 +68,8 @@
     <ul id="trips"></ul>
   </main>
   <script src="script.js"></script>
-  <script src="extras.js"></script>
-  <script src="gauge.js?v=2"></script>
+  <script src="extras.js?v=3"></script>
+  <script src="gauge.js?v=3"></script>
 </body>
 
 </html>
