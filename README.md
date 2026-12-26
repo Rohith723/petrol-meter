@@ -2,6 +2,11 @@
 
 Mileage and fuel log for bikes, scooters, cars and other petrol vehicles. Runs in the browser.
 
+**[Open the app](https://Rohith723.github.io/petrol-meter/)**
+
+## Why I built it
+My analog fuel gauge does not tell me how many litres are left, so I wanted an easy way to estimate petrol and mileage.
+
 ## Features
 - GPS speed, distance and ride history with times
 - Petrol fill log, mileage, and daily and monthly totals
