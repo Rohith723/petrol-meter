@@ -7,7 +7,10 @@ A simple web app for two-wheeler riders to track petrol, mileage, speed and dist
 - Live speed, distance, riding time, average speed and top speed (using phone GPS)
 - Mileage (km per litre) calculated from your fuel fills
 - Estimated petrol left and range, with a low petrol warning
+- Fuel level estimate from a photo of the gauge
 - Fuel log and ride history
+- Service, insurance and PUC reminders
+- Backup and restore
 - Daily and monthly totals
 
 ## How to use
