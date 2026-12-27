@@ -53,7 +53,8 @@
       <div class="stat"><span>In tank</span><b id="left">--</b></div>
       <div class="stat"><span>Can go about</span><b id="range">--</b></div>
     </div>
-    <button id="alarmOn">Turn on low petrol alarm (plays a test)</button>
+    <label>Remind me when petrol reaches (litres)<input id="lowAt" type="number" step="0.1" inputmode="decimal"></label>
+  <button id="alarmOn">Turn on and test alarm</button>
   <small id="alarmStatus"></small>
   <p id="low" role="alert"></p>
     <div class="grid"><label>Correct petrol in tank (L)<input id="fix" type="number" inputmode="decimal"></label><label>Your bike mileage, if known (km/L)<input id="guess" type="number" inputmode="decimal"></label><label>Tank capacity (L)<input id="tank" type="number" inputmode="decimal"></label></div>
@@ -64,6 +65,12 @@
   <label id="gaugeOdoBox">Meter reading in this photo (km)<input id="gaugeOdo" type="number" inputmode="decimal"></label>
   <button id="useGauge" hidden>Use this value</button>
   <button id="gaugeAgain" hidden>Start again</button>
+
+  <h2>Tank sensor (device)</h2>
+  <button id="sensorConnect">Connect sensor box</button>
+  <p id="sensorText" role="status">Needs the sensor box fitted on your vehicle.</p>
+  <label>Calibration: litres in the tank now<input id="calLitres" type="number" inputmode="decimal"></label>
+  <div class="grid"><button id="calAdd">Save point</button><button id="calClear">Clear points</button></div>
 
   <h2>Add petrol fill</h2>
     <div class="grid">
@@ -94,17 +101,18 @@
   <p id="feedbackLine" hidden><a id="feedback" target="_blank" rel="noopener">Send feedback</a> (needs a GitHub account)</p>
 <div id="installBar" hidden><b>Install Petrol Meter</b><br>Open it from your home screen like an app.
     <div class="grid"><button id="installYes">Install</button><button id="installNo">Not now</button></div></div>
-<div id="alarmBox" role="alert" hidden>⚠️ Petrol is low. Fill soon.<button id="alarmStop">OK</button></div>
+<div id="alarmBox" role="alert" hidden><span id="alarmText"></span><button id="alarmStop">OK</button></div>
 <p><a href="about.html">About</a> · <a href="privacy.html">Privacy policy</a></p>
 </main>
-  <script src="script.js?v=12"></script>
-  <script src="extras.js?v=9"></script>
+  <script src="script.js?v=17"></script>
+  <script src="extras.js?v=17"></script>
   <script src="gauge.js?v=9"></script>
   <script src="share.js?v=9"></script>
   <script src="guide.js"></script>
-  <script src="alarm.js"></script>
+  <script src="alarm.js?v=17"></script>
   <script src="models.js?v=5"></script>
-  <script src="app.js?v=2"></script>
+  <script src="sensor.js"></script>
+  <script src="app.js?v=3"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 
