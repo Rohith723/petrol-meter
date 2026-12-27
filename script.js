@@ -73,6 +73,7 @@ function live() {
 }
 
 function petrol(km) {
+  if (window.sensorLive) km = 0; // the sensor already shows what is left
   const a = avg(),
     m = a || data.guess,
     left = Math.max(0, data.left - km / m);
@@ -84,7 +85,7 @@ function petrol(km) {
   }
   $('left').textContent = left.toFixed(2) + ' L';
   $('range').textContent = Math.round(left * m) + ' km' + (a ? '' : ' (from your estimate)');
-  $('low').textContent = left < 0.8 ? '⚠️ Low petrol. Fill soon.' : ''
+  $('low').textContent = left <= (data.lowAt || 0.8) ? '⚠️ Low petrol. Fill soon.' : ''
 }
 
 function row(t, list, i) {
@@ -300,3 +301,12 @@ function timeOfDay(t) {
 
 // Redraw now that times can be shown
 show();
+
+// Calls and other apps pause the page. Restart GPS and keep the screen on when it returns.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !data.live) return;
+  if (watch !== null) navigator.geolocation.clearWatch(watch);
+  gps();
+  awake();
+  showMessage('Ride resumed. Distance during the break is only approximate.');
+});
