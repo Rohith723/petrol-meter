@@ -70,6 +70,7 @@ $('restore').onchange = async event => {
       fills: cleanList(saved.fills, ['t', 'money', 'l', 'odo']),
       trips: cleanList(saved.trips, ['t', 'sec', 'km', 'top']),
       readings: cleanList(saved.readings || [], ['t', 'odo', 'left']),
+      lowAt: Number(saved.lowAt) || 0,
       serviceAt: Number(saved.serviceAt) || 0,
       insurance: String(saved.insurance || ''),
       puc: String(saved.puc || ''),
