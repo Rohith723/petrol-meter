@@ -71,6 +71,7 @@ $('restore').onchange = async event => {
       trips: cleanList(saved.trips, ['t', 'sec', 'km', 'top']),
       readings: cleanList(saved.readings || [], ['t', 'odo', 'left']),
       lowAt: Number(saved.lowAt) || 0,
+      meter: Number(saved.meter) || 0,
       serviceAt: Number(saved.serviceAt) || 0,
       insurance: String(saved.insurance || ''),
       puc: String(saved.puc || ''),
