@@ -39,7 +39,8 @@
         <div class="stat"><span>Riding time</span><b id="time">0:00</b></div>
         <div class="stat"><span>Average speed</span><b id="aspd">--</b></div>
         <div class="stat"><span>Top speed</span><b id="top">0 km/h</b></div>
-      </div><button id="ride">Start ride</button>
+      </div><label><span id="meterLabel"></span><input id="meter" type="number" step="0.1" inputmode="decimal"></label>
+    <button id="ride">Start ride</button>
     </section>
     <p id="msg" role="status"></p>
     <label id="manualBox" hidden>GPS found no distance. Type the km you rode<input id="manual" type="number" inputmode="decimal"></label>
@@ -104,14 +105,15 @@
 <div id="alarmBox" role="alert" hidden><span id="alarmText"></span><button id="alarmStop">OK</button></div>
 <p><a href="about.html">About</a> · <a href="privacy.html">Privacy policy</a></p>
 </main>
-  <script src="script.js?v=17"></script>
-  <script src="extras.js?v=17"></script>
+  <script src="script.js?v=18"></script>
+  <script src="extras.js?v=18"></script>
   <script src="gauge.js?v=9"></script>
   <script src="share.js?v=9"></script>
   <script src="guide.js"></script>
   <script src="alarm.js?v=17"></script>
   <script src="models.js?v=5"></script>
   <script src="sensor.js"></script>
+  <script src="meter.js"></script>
   <script src="app.js?v=3"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
