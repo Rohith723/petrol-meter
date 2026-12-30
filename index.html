@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 
 <body>
@@ -34,6 +34,8 @@
   <section class="dash">
       <div class="big" id="speed">0</div>
       <div>km/h now</div>
+    <div id="odoBox" role="img"><span id="odoDrums"></span><span>km</span></div>
+    <div id="tripText"></div>
       <div class="grid">
         <div class="stat"><span>Distance</span><b id="dist">0.00 km</b></div>
         <div class="stat"><span>Riding time</span><b id="time">0:00</b></div>
@@ -114,6 +116,7 @@
   <script src="models.js?v=5"></script>
   <script src="sensor.js"></script>
   <script src="meter.js"></script>
+  <script src="odo.js"></script>
   <script src="app.js?v=3"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
