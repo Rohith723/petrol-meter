@@ -220,3 +220,12 @@ nav button.on { color: #1f4d3a; background: #e3ede6; }
 
 /* bottom bar icons */
 nav button span svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; margin: 0 auto 2px; }
+
+/* odometer */
+#odoBox { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 12px 0 4px; }
+#odoDrums { display: flex; gap: 2px; padding: 4px; background: #000; border: 2px solid #999; border-radius: 6px; }
+.drum { width: 24px; height: 34px; overflow: hidden; background: #111; color: #fff; }
+.drum > span { display: block; transition: transform .4s; }
+.drum b { display: block; height: 34px; line-height: 34px; font: bold 22px/34px "Courier New", monospace; }
+.drum.tenth { background: #f4f4f4; color: #111; }
+#tripText { font-size: 15px; margin-bottom: 4px; }
